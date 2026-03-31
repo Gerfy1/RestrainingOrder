@@ -20,12 +20,16 @@ import java.util.UUID;
 public final class RestrainingOrder extends JavaPlugin {
 
     private final Map<UUID, Set<UUID>> activeProtections = new HashMap<>();
-    private final double SAFE_DISTANCE = 5.0;
+    private final Map<UUID, Integer> stuckCounter = new HashMap<>();
+
+    private double safeDistance;
 
     @Override
     public void onEnable() {
         saveDefaultConfig();
-        getLogger().info("RestrainingOrder ativado! Preparando medidas protetivas...");
+
+        safeDistance = getConfig().getDouble("radius", 5.0);
+        getLogger().info("RestrainingOrder ativado! Raio de proteção: " + safeDistance + " blocos.");
         startProtectionLoop();
     }
 
@@ -100,12 +104,29 @@ public final class RestrainingOrder extends JavaPlugin {
                             Location locProtegido = protegido.getLocation();
                             Location locInvasor = invasor.getLocation();
 
-                            if (locProtegido.distance(locInvasor) < SAFE_DISTANCE) {
+                            if (locProtegido.distance(locInvasor) < safeDistance) {
                                 Vector pushDirection = locInvasor.toVector().subtract(locProtegido.toVector()).normalize();
                                 pushDirection.multiply(0.8).setY(0.3);
                                 invasor.setVelocity(pushDirection);
+
                                 invasor.playSound(locInvasor, Sound.ENTITY_ENDERMAN_TELEPORT, 1.0f, 1.0f);
                                 protegido.playSound(locProtegido, Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.5f, 1.0f);
+                                int count = stuckCounter.getOrDefault(blockedId, 0) + 1;
+                                if (count >= 5) {
+                                    Location highestBlock = invasor.getWorld().getHighestBlockAt(locInvasor).getLocation();
+                                    Location safeLoc = highestBlock.add(0.5, 1.0, 0.5);
+
+                                    safeLoc.setPitch(locInvasor.getPitch());
+                                    safeLoc.setYaw(locInvasor.getYaw());
+
+                                    invasor.teleport(safeLoc);
+                                    invasor.sendMessage(getMessage("teleported"));
+                                    stuckCounter.remove(blockedId);
+                                } else {
+                                    stuckCounter.put(blockedId, count);
+                                }
+                            } else {
+                                stuckCounter.remove(blockedId);
                             }
                         }
                     }
