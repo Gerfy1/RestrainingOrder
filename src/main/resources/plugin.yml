@@ -1,0 +1,11 @@
+name: RestrainingOrder
+version: '$version'
+
+main: me.gerfy.restrainingOrder.RestrainingOrder
+api-version: '1.13'
+load: POSTWORLD
+commands:
+  restrain:
+    description: Files a restraining order against a player. / Aplica uma medida protetiva.
+    usage: /<command> <player>
+    aliases: [ proteger, ro ]

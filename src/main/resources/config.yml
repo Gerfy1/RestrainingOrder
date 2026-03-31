@@ -1,0 +1,17 @@
+# escolha o idioma do plugin / Choose the plugin language
+# opções/Options: 'en' ou 'pt'
+language: 'pt'
+
+messages:
+  en:
+    usage: "&cUsage: /restrain <player>"
+    player-not-found: "&cPlayer not found or offline."
+    cannot-restrain-self: "&cYou cannot file a restraining order against yourself!"
+    protection-enabled: "&eRestraining order &aENABLED &eagainst &c%player%&e!"
+    protection-disabled: "&eRestraining order &cDISABLED &eagainst &a%player%&e."
+  pt:
+    usage: "&cUso correto: /restrain <nick>"
+    player-not-found: "&cJogador não encontrado ou offline."
+    cannot-restrain-self: "&cVocê não pode aplicar uma medida protetiva contra si mesmo!"
+    protection-enabled: "&eMedida protetiva &aATIVADA &econtra &c%player%&e!"
+    protection-disabled: "&eMedida protetiva &cDESATIVADA &econtra &a%player%&e."
